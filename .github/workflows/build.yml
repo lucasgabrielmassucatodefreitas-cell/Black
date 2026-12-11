@@ -18,11 +18,13 @@ jobs:
           distribution: temurin
           java-version: "8"
 
-      - name: Dar permissão ao Gradle Wrapper
-        run: chmod +x gradlew
+      - name: Configurar Gradle 7.3.3
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "7.3.3"
 
       - name: Compilar mod (.jar)
-        run: ./gradlew build
+        run: gradle build --no-daemon
 
       - name: Guardar .jar para download
         uses: actions/upload-artifact@v4
